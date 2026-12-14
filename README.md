@@ -614,16 +614,18 @@ can get cloned, renamed and promoted - typically boot environments (the
 rootfs of your OS installation and ZBE for local zones on illumos/Solaris
 systems behave this way to benefit from snapshots during upgrades and to
 allow easily switching back to older version if an update went bad).
+
 Unless you enable the `synczbe` option for such backup schedules (see
 [issue #503](https://github.com/oetiker/znapzend/issues/503) and the
 `znapzendzetup` manual page), znapzend does not handle such datasets as
 branches of a larger ZFS tree and with `--autoCreation` mode in place
-just makes new complete datasets on the destination pool. On one hand this is wasteful for space (unless
-you use deduplication which comes with other costs), and on another the
-histories of snapshots seen in the same-named source and destination
-datasets can eventually no longer expose a "last-common snapshot" and
-this causes an error like `snapshot(s) exist on destination, but no common
-found on source and destination`.
+just makes new complete datasets on the destination pool.
+
+On one hand this is wasteful for space (unless you use deduplication,
+which comes with other costs), and on another the histories of snapshots
+seen in the same-named source and destination datasets can eventually no
+longer expose a "last-common snapshot" and this causes an error like
+`snapshot(s) exist on destination, but no common found on source and destination`.
 
 With `synczbe`, a boot environment with children (e.g. `rpool/ROOT/rootfs-1`,
 `rpool/ROOT/rootfs-1/var` and `rpool/ROOT/rootfs-1/var/pkg`) is handled
