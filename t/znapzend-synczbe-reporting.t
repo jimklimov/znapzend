@@ -118,3 +118,4 @@ is_deeply($zfs->{propertyQueries}->[-1], ['tank/ROOT/newchild', 0, 1],
 
 done_testing();
 
+1;
